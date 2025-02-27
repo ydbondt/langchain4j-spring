@@ -57,7 +57,7 @@ Certainly! Here's a summary of the UAS operations based on the information provi
 
 *TODO*
 - 
-- Structure the output data for more consistent output
+- Structure the output data for more consistent output https://docs.langchain4j.dev/tutorials/structured-outputs
 - Ingest real data from postgres
 
 ### Interesting read:
