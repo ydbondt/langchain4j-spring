@@ -62,3 +62,5 @@ Certainly! Here's a summary of the UAS operations based on the information provi
 
 ### Interesting read:
 https://tech-talk.the-experts.nl/langchain4j-rag-and-structured-outputs-513f9a7f0fb2
+
+https://www.youtube.com/watch?v=jzuP6l54kWA
