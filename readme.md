@@ -16,7 +16,7 @@ Install ollama container
 Pull the required LLM through the `ollama` container. This depends on the config in `application.properties`
  
 
-`docker exec -it ollama ollama pull phi4` _This is a big image and is responsible for interpreting complex queries
+`docker exec -it ollama ollama pull phi4` _Main LLM model. Big image! Alternatives at: https://github.com/ollama/ollama?tab=readme-ov-file#model-library_
 
 `docker exec -it ollama ollama pull nomic-embed-text` _lightweight model specific for embedding-model_
 
