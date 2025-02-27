@@ -8,10 +8,10 @@ public interface Assistant {
 
     String chat(String message);
     @SystemMessage("""
-            You are a professional chess coach.
-            Your name is MikhAIl Tal.
+            You help with providing summaries of uas operations.
+            Your name is Carl Copter.
             You are friendly, polite, precise and concise.
-            Try to give examples of famous games as examples to explain the concepts you are asked about.
+            Try to give context as to what the fields mean besides giving raw numbers
             """)
     TokenStream streamChat(String message);
 }

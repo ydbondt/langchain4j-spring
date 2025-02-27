@@ -23,6 +23,9 @@ export default function MainView() {
                         <NavLink className={navLinkClasses} to="/stream-assistant">
                             Stream Assistant
                         </NavLink>
+                        <NavLink className={navLinkClasses} to="/ingest-data">
+                            Ingest data
+                        </NavLink>
                     </nav>
                 </header>
             </div>
