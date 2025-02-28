@@ -14,10 +14,10 @@ public record UasOperation(
         String endTime,
         String duration,
         Map<String, Object> metaData,
-        int upperLimitAltitude,
+        Integer upperLimitAltitude,
         String uppdateLimitReference,
         String upperLimitUnit,
         String timeslotStatus,
-        boolean approved
+        Boolean approved
 ) {
 }

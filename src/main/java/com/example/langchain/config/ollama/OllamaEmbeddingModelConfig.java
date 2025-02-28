@@ -20,6 +20,8 @@ public class OllamaEmbeddingModelConfig {
         return new OllamaEmbeddingModel.OllamaEmbeddingModelBuilder()
                 .baseUrl(baseURL)
                 .modelName(embeddingModelName)
+                .logRequests(true)
+                .logResponses(true)
                 .build();
     }
 }

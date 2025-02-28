@@ -51,11 +51,7 @@ public class ChatController {
      */
     @PostMapping("/ingest-data")
     public String ingestInfo(@RequestParam String prompt) {
-        try {
-            embeddingService.ingestInfo(prompt);
-        } catch (MalformedURLException e) {
-            throw new RuntimeException(e);
-        }
+        embeddingService.ingestInfo(prompt);
         return "Prompt ingested successfully!";
     }
 

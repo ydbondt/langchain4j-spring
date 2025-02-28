@@ -8,8 +8,10 @@ import dev.langchain4j.store.embedding.EmbeddingSearchResult;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
 import java.net.MalformedURLException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class EmbeddingService {
     private final EmbeddingStoreIngestor embeddingStoreIngestor;
@@ -22,16 +24,20 @@ public class EmbeddingService {
         this.embeddingModel = embeddingModel;
     }
 
-    public void ingestInfo(String prompt) throws MalformedURLException {
-        Document document = Document.document(prompt);
+    public void ingestInfo(String prompt) {
+        Document document = Document.document(prompt); //you can make the ingestion of the documents more complex here
         embeddingStoreIngestor.ingest(document);
     }
 
     public EmbeddingSearchResult<TextSegment> retreiveInfo(String prompt) {
-        String query = "Your unique_identifier is %s and you were created on %s." +
-                " Your validation status is %s with status %s." +
-                "You started at %s and ended at %s. Taking a total duration of %s." +
-                "Reaching an upper limit of %s".formatted(prompt);
+        String query = """
+        Your uas operation name is %s.
+        What is your name, unique_identifier, created_on, validation_status, status. start_time, end_time, meta_data, upper_limit_altitude, upper_limit_unit, upper_limit_reference, timeslot_status and approved
+        """
+                .formatted(prompt);
+
+
+        log.info("Searching embedded store for query {}", query);
         EmbeddingSearchRequest searchRequest = EmbeddingSearchRequest.builder()
                 .queryEmbedding(embeddingModel.embed(query).content())
                 .maxResults(3)
