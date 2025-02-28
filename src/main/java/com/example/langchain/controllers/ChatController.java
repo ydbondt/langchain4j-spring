@@ -9,6 +9,7 @@ import dev.langchain4j.store.embedding.EmbeddingMatch;
 import dev.langchain4j.store.embedding.EmbeddingSearchResult;
 import java.net.MalformedURLException;
 import lombok.extern.slf4j.Slf4j;
+import org.hibernate.validator.internal.constraintvalidators.bv.NotBlankValidator;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -60,12 +61,15 @@ public class ChatController {
 
     @GetMapping("/extract-data")
     public String extractData(String prompt) {
-        EmbeddingSearchResult<TextSegment> context = embeddingService.retreiveInfo(prompt);
-        log.info("Context before transforming to UasOperation record {}", context);
-        StringBuilder stringBuilder = new StringBuilder();
-        for (EmbeddingMatch<TextSegment> match: context.matches()) {
-            stringBuilder.append(match.embedded()).append("\n");
+        if (!prompt.isBlank()) {
+            StringBuilder stringBuilder = new StringBuilder();
+            EmbeddingSearchResult<TextSegment> context = embeddingService.retreiveInfo(prompt);
+            for (EmbeddingMatch<TextSegment> match : context.matches()) {
+                log.info("Appending match to output result prior to record extraction {}", match.embedded());
+                stringBuilder.append(match.embedded()).append("\n");
+            }
+            return chatService.extractUasOperation(stringBuilder.toString());
         }
-        return chatService.extractUasOperation(stringBuilder.toString());
+        return "Prompt cannot be empty, try again!";
     }
 }

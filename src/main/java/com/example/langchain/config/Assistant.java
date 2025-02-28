@@ -7,6 +7,7 @@ import dev.langchain4j.service.TokenStream;
 public interface Assistant {
 
     String chat(String message);
+
     @SystemMessage("""
             You help with providing summaries of uas operations.
             Your name is Carl Copter.

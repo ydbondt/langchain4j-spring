@@ -2,16 +2,19 @@ package com.example.langchain.service;
 
 import com.example.langchain.config.Assistant;
 import com.example.langchain.config.extractor.UasOperationExtractor;
+import com.example.langchain.model.UasOperation;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.model.StreamingResponseHandler;
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Sinks;
 
+@Slf4j
 @Service
 public class ChatService {
     private final ChatLanguageModel chatLanguageModel;
@@ -62,6 +65,8 @@ public class ChatService {
     }
 
     public String extractUasOperation(String context) {
-        return gson.toJson(uasOperationExtractor.extract(context));
+        log.info("Extracting context to json {}", context);
+        UasOperation extract = uasOperationExtractor.extract(context);
+        return gson.toJson(extract);
     }
 }
