@@ -25,7 +25,6 @@ public class EmbeddingStoreIngestorConfig {
                 .build();
     }
 
-    //TODO adapt this with structured data model
     @Bean
     public DocumentSplitter splitter() {
         return DocumentSplitters.recursive(500, 50);

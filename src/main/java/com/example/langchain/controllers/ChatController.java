@@ -4,13 +4,18 @@ import com.example.langchain.service.ChatService;
 import com.example.langchain.service.EmbeddingService;
 import com.vaadin.flow.server.auth.AnonymousAllowed;
 import dev.hilla.Endpoint;
+import dev.langchain4j.data.segment.TextSegment;
+import dev.langchain4j.store.embedding.EmbeddingMatch;
+import dev.langchain4j.store.embedding.EmbeddingSearchResult;
 import java.net.MalformedURLException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
+@Slf4j
 @RestController
 @Endpoint
 @AnonymousAllowed
@@ -51,5 +56,16 @@ public class ChatController {
             throw new RuntimeException(e);
         }
         return "Prompt ingested successfully!";
+    }
+
+    @GetMapping("/extract-data")
+    public String extractData(String prompt) {
+        EmbeddingSearchResult<TextSegment> context = embeddingService.retreiveInfo(prompt);
+        log.info("Context before transforming to UasOperation record {}", context);
+        StringBuilder stringBuilder = new StringBuilder();
+        for (EmbeddingMatch<TextSegment> match: context.matches()) {
+            stringBuilder.append(match.embedded()).append("\n");
+        }
+        return chatService.extractUasOperation(stringBuilder.toString());
     }
 }

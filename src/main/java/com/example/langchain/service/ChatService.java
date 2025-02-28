@@ -1,6 +1,9 @@
 package com.example.langchain.service;
 
 import com.example.langchain.config.Assistant;
+import com.example.langchain.config.extractor.UasOperationExtractor;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.model.StreamingResponseHandler;
 import dev.langchain4j.model.chat.ChatLanguageModel;
@@ -11,15 +14,17 @@ import reactor.core.publisher.Sinks;
 
 @Service
 public class ChatService {
-
     private final ChatLanguageModel chatLanguageModel;
     private final StreamingChatLanguageModel streamingChatLanguageModel;
     private final Assistant assistant;
+    private final UasOperationExtractor uasOperationExtractor;
+    private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    public ChatService(ChatLanguageModel chatLanguageModel, StreamingChatLanguageModel streamingChatLanguageModel, Assistant assistant) {
+    public ChatService(ChatLanguageModel chatLanguageModel, StreamingChatLanguageModel streamingChatLanguageModel, Assistant assistant, UasOperationExtractor uasOperationExtractor) {
         this.chatLanguageModel = chatLanguageModel;
         this.streamingChatLanguageModel = streamingChatLanguageModel;
         this.assistant = assistant;
+        this.uasOperationExtractor = uasOperationExtractor;
     }
 
     public String chat(String prompt) {
@@ -56,4 +61,7 @@ public class ChatService {
         return sink.asFlux();
     }
 
+    public String extractUasOperation(String context) {
+        return gson.toJson(uasOperationExtractor.extract(context));
+    }
 }
