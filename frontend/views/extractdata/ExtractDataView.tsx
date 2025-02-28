@@ -33,6 +33,7 @@ export default function ExtractDataView() {
 
     return (
         <div className="p-m flex flex-col h-full box-border">
+            <h2>Extract Structured Operation data from Plain text Json Data Ingestion</h2>
             <MessageList items={messages} className="flex-grow"/>
             <MessageInput onSubmit={e => sendMessage(e.detail.value)}/>
         </div>

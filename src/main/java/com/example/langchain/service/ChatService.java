@@ -9,6 +9,8 @@ import dev.langchain4j.data.message.AiMessage;
 import dev.langchain4j.model.StreamingResponseHandler;
 import dev.langchain4j.model.chat.ChatLanguageModel;
 import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import dev.langchain4j.model.chat.response.ChatResponse;
+import dev.langchain4j.model.chat.response.StreamingChatResponseHandler;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -31,16 +33,21 @@ public class ChatService {
     }
 
     public String chat(String prompt) {
-        return chatLanguageModel.generate(prompt);
+        return chatLanguageModel.chat(prompt);
     }
 
     public Flux<String> streamChat(String prompt) {
         Sinks.Many<String> sink = Sinks.many().unicast().onBackpressureBuffer();
 
-        streamingChatLanguageModel.generate(prompt, new StreamingResponseHandler<AiMessage>() {
+        streamingChatLanguageModel.chat(prompt, new StreamingChatResponseHandler() {
             @Override
-            public void onNext(String token) {
-                sink.tryEmitNext(token);
+            public void onPartialResponse(String s) {
+                sink.tryEmitNext(s);
+            }
+
+            @Override
+            public void onCompleteResponse(ChatResponse chatResponse) {
+                sink.tryEmitComplete();
             }
 
             @Override
@@ -56,8 +63,8 @@ public class ChatService {
         Sinks.Many<String> sink = Sinks.many().unicast().onBackpressureBuffer();
 
         assistant.streamChat(prompt)
-                .onNext(sink::tryEmitNext)
-                .onComplete(c -> sink.tryEmitComplete())
+                .onPartialResponse(sink::tryEmitNext)
+                .onCompleteResponse(c -> sink.tryEmitComplete())
                 .onError(sink::tryEmitError)
                 .start();
 

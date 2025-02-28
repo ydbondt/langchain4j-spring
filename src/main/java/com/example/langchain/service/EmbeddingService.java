@@ -25,8 +25,14 @@ public class EmbeddingService {
     }
 
     public void ingestInfo(String prompt) {
-        Document document = Document.document(prompt); //you can make the ingestion of the documents more complex here
+//        Document document = Document.document(prompt); //you can make the ingestion of the documents more complex here
+        Document document = Document.from(prompt);
         embeddingStoreIngestor.ingest(document);
+    }
+
+    public void ingestFromOperationQuery(String prompt) {
+//        Document.document()
+//        embeddingStoreIngestor.ingest();
     }
 
     public EmbeddingSearchResult<TextSegment> retreiveInfo(String prompt) {

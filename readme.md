@@ -8,6 +8,9 @@ https://docs.langchain4j.dev/tutorials/spring-boot-integration/
 ### Ollama
 https://hub.docker.com/r/ollama/ollama
 
+### PgVector
+https://github.com/pgvector/pgvector
+
 ## Getting started
 
 Install ollama container
@@ -20,12 +23,33 @@ Examples:
 
 `docker exec -it ollama ollama pull nomic-embed-text`
 
+
+Configure pgVector database to persist vectors for embeddingStore.
+
+Add this to the docker-compose file in unifly-services
+```
+  pgvectordb:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "54325:5432"
+    environment:
+      POSTGRES_USER: my_user
+      POSTGRES_PASSWORD: my_password
+    volumes:
+      - pgvectordb:/var/lib/postgresql/data
+```
+
+Alternativly you can use an in memory store by swapping the Bean around in `EmbeddingStoreConfig`
+
 Run the application:
 
 `./mvnw spring-boot:run`
 
 Visit portal on
 `localhost:8080`
+
+
+## Prompts and data ingestion
 
 Example prompts for data ingestion:
 ```
