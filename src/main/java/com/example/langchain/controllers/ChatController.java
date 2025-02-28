@@ -44,11 +44,11 @@ public class ChatController {
         return chatService.streamAssistant(prompt);
     }
 
-    /**
-     * This is the endpoint we can push data into to give the AI context
-     * @param prompt info for the LLM to use as context
-     * @return success message
-     */
+    @PostMapping(value = "/ingest-operation")
+    public String ingestOperation(@RequestParam String prompt) {
+        return embeddingService.ingestFromOperationQuery(prompt);
+    }
+
     @PostMapping("/ingest-data")
     public String ingestInfo(@RequestParam String prompt) {
         embeddingService.ingestInfo(prompt);

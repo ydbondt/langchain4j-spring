@@ -8,6 +8,7 @@ import StreamChatView from "Frontend/views/streamchat/StreamChatView";
 import StreamAssistantView from "Frontend/views/streamassistant/StreamAssistantView";
 import IngestDataView from "Frontend/views/ingestdata/IngestDataView";
 import ExtractDataView from "Frontend/views/extractdata/ExtractDataView";
+import IngestOperationView from "Frontend/views/ingestoperation/IngestOperationView";
 
 export const routes: readonly RouteObject[] = [
     {
@@ -18,6 +19,7 @@ export const routes: readonly RouteObject[] = [
             { path: '/stream-chat', element: <StreamChatView /> },
             { path: '/stream-assistant', element: <StreamAssistantView /> },
             { path: '/ingest-data', element: <IngestDataView /> },
+            { path: '/ingest-operation', element: <IngestOperationView /> },
             { path: '/extract-data', element: <ExtractDataView /> },
         ],
     },

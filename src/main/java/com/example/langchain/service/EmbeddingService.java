@@ -1,5 +1,9 @@
 package com.example.langchain.service;
 
+import com.example.langchain.services.integration.UasOperation;
+import com.example.langchain.services.integration.UasOperationRepository;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import dev.langchain4j.data.document.Document;
 import dev.langchain4j.data.segment.TextSegment;
 import dev.langchain4j.model.embedding.EmbeddingModel;
@@ -8,6 +12,7 @@ import dev.langchain4j.store.embedding.EmbeddingSearchResult;
 import dev.langchain4j.store.embedding.EmbeddingStore;
 import dev.langchain4j.store.embedding.EmbeddingStoreIngestor;
 import java.net.MalformedURLException;
+import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -17,22 +22,34 @@ public class EmbeddingService {
     private final EmbeddingStoreIngestor embeddingStoreIngestor;
     private final EmbeddingStore<TextSegment> embeddingStore;
     private final EmbeddingModel embeddingModel;
+    private final UasOperationRepository uasOperationRepository;
+    private final Gson gson = new GsonBuilder().create();
 
-    public EmbeddingService(EmbeddingStoreIngestor embeddingStoreIngestor, EmbeddingStore<TextSegment> embeddingStore, EmbeddingModel embeddingModel) {
+    public EmbeddingService(EmbeddingStoreIngestor embeddingStoreIngestor, EmbeddingStore<TextSegment> embeddingStore, EmbeddingModel embeddingModel, UasOperationRepository uasOperationRepository) {
         this.embeddingStoreIngestor = embeddingStoreIngestor;
         this.embeddingStore = embeddingStore;
         this.embeddingModel = embeddingModel;
+        this.uasOperationRepository = uasOperationRepository;
     }
 
     public void ingestInfo(String prompt) {
-//        Document document = Document.document(prompt); //you can make the ingestion of the documents more complex here
         Document document = Document.from(prompt);
         embeddingStoreIngestor.ingest(document);
     }
 
-    public void ingestFromOperationQuery(String prompt) {
-//        Document.document()
-//        embeddingStoreIngestor.ingest();
+    public String ingestFromOperationQuery(String prompt) {
+        Optional<UasOperation> operation = uasOperationRepository.findByNameContainsIgnoreCase(prompt);
+        if (operation.isPresent()) {
+            String json = gson.toJson(operation.get());
+            log.info("Parsed json for operation with name {} {}", prompt, json);
+
+            Document document = Document.from(json);
+            embeddingStoreIngestor.ingest(document);
+
+            return json;
+        }
+        log.error("Could not find operation for name {}, skipping Document creation", prompt);
+        return "No operation found for name";
     }
 
     public EmbeddingSearchResult<TextSegment> retreiveInfo(String prompt) {

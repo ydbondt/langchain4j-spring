@@ -25,8 +25,12 @@ export default function MainView() {
                         </NavLink>
                         <NavLink className={navLinkClasses} to="/ingest-data">
                             Ingest data
-                        </NavLink>  <NavLink className={navLinkClasses} to="/extract-data">
+                        </NavLink>
+                        <NavLink className={navLinkClasses} to="/extract-data">
                             Extract data
+                        </NavLink>
+                        <NavLink className={navLinkClasses} to="/ingest-operation">
+                            Ingest operation by name
                         </NavLink>
                     </nav>
                 </header>
