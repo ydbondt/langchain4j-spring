@@ -2,8 +2,8 @@ package com.example.langchain.tool;
 
 import com.example.langchain.services.integration.UasOperation;
 import com.example.langchain.services.integration.UasOperationRepository;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
+import com.nimbusds.jose.shaded.gson.Gson;
+import com.nimbusds.jose.shaded.gson.GsonBuilder;
 import dev.langchain4j.agent.tool.Tool;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;

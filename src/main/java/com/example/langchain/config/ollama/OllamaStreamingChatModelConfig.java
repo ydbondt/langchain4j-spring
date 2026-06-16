@@ -1,6 +1,7 @@
 package com.example.langchain.config.ollama;
 
-import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.ollama.OllamaStreamingChatModel;
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
@@ -19,7 +20,7 @@ public class OllamaStreamingChatModelConfig {
     private String modelName;
 
     @Bean
-    StreamingChatLanguageModel ollamaStreamingChatModel() {
+    StreamingChatModel ollamaStreamingChatModel() {
         return OllamaStreamingChatModel.builder()
                 .baseUrl(baseURL)
                 .modelName(modelName)

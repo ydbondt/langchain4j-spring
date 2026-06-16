@@ -27,16 +27,22 @@ Examples:
 Configure pgVector database to persist vectors for embeddingStore.
 
 Add this to the docker-compose file in unifly-services
+
+**Disable cisp sim to free up port 8080**
+
 ```
   pgvectordb:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector:pg18
     ports:
       - "54325:5432"
     environment:
       POSTGRES_USER: my_user
       POSTGRES_PASSWORD: my_password
+      
+      ...
+      
     volumes:
-      - pgvectordb:/var/lib/postgresql/data
+      - pgvectordb:
 ```
 
 Alternativly you can use an in memory store by swapping the Bean around in `EmbeddingStoreConfig`

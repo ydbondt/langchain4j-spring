@@ -28,7 +28,7 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
-		<langchain4j.version>1.0.0-beta1</langchain4j.version>
+		<langchain4j.version>1.11.8</langchain4j.version>
 		<hilla.version>2.5.7</hilla.version>
 	</properties>
 

@@ -44,15 +44,17 @@ public class ChatController {
         return chatService.streamAssistant(prompt);
     }
 
-    @PostMapping(value = "/ingest-operation")
-    public String ingestOperation(@RequestParam String prompt) {
-        return embeddingService.ingestFromOperationQuery(prompt);
-    }
 
     @PostMapping("/ingest-data")
     public String ingestInfo(@RequestParam String prompt) {
         embeddingService.ingestInfo(prompt);
         return "Prompt ingested successfully!";
+    }
+
+
+    @PostMapping(value = "/ingest-operation")
+    public String ingestOperation(@RequestParam String prompt) {
+        return embeddingService.ingestFromOperationQuery(prompt);
     }
 
     @GetMapping("/extract-data")

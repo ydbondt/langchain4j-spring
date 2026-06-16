@@ -3,8 +3,8 @@ package com.example.langchain.config;
 import com.example.langchain.services.integration.UasOperationRepository;
 import com.example.langchain.tool.DbUasOperationTools;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
-import dev.langchain4j.model.chat.ChatLanguageModel;
-import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.service.tool.ToolService;
@@ -16,17 +16,17 @@ public class AiServicesConfig {
 
     @Bean
     public Assistant assistant(
-            ChatLanguageModel chatLanguageModel,
-            StreamingChatLanguageModel streamingChatLanguageModel,
+            ChatModel chatLanguageModel,
+            StreamingChatModel streamingChatLanguageModel,
             ContentRetriever contentRetriever,
             UasOperationRepository uasOperationRepository
     ) {
         return AiServices.builder(Assistant.class)
-                .chatLanguageModel(chatLanguageModel)
-                .streamingChatLanguageModel(streamingChatLanguageModel)
+                .chatModel(chatLanguageModel)
+                .streamingChatModel(streamingChatLanguageModel)
                 .chatMemory(MessageWindowChatMemory.withMaxMessages(5))
                 .contentRetriever(contentRetriever)
-                .tools(new DbUasOperationTools(uasOperationRepository))
+//                .tools(new DbUasOperationTools(uasOperationRepository)) //FIXME tool did not work during previous hackthon due to model limitation in phi4
                 .build();
     }
 }

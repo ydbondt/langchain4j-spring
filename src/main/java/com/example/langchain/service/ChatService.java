@@ -3,12 +3,10 @@ package com.example.langchain.service;
 import com.example.langchain.config.Assistant;
 import com.example.langchain.config.extractor.UasOperationExtractor;
 import com.example.langchain.model.UasOperation;
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import dev.langchain4j.data.message.AiMessage;
-import dev.langchain4j.model.StreamingResponseHandler;
-import dev.langchain4j.model.chat.ChatLanguageModel;
-import dev.langchain4j.model.chat.StreamingChatLanguageModel;
+import com.nimbusds.jose.shaded.gson.Gson;
+import com.nimbusds.jose.shaded.gson.GsonBuilder;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.StreamingChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import dev.langchain4j.model.chat.response.StreamingChatResponseHandler;
 import lombok.extern.slf4j.Slf4j;
@@ -19,13 +17,13 @@ import reactor.core.publisher.Sinks;
 @Slf4j
 @Service
 public class ChatService {
-    private final ChatLanguageModel chatLanguageModel;
-    private final StreamingChatLanguageModel streamingChatLanguageModel;
+    private final ChatModel chatLanguageModel;
+    private final StreamingChatModel streamingChatLanguageModel;
     private final Assistant assistant;
     private final UasOperationExtractor uasOperationExtractor;
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
-    public ChatService(ChatLanguageModel chatLanguageModel, StreamingChatLanguageModel streamingChatLanguageModel, Assistant assistant, UasOperationExtractor uasOperationExtractor) {
+    public ChatService(ChatModel chatLanguageModel, StreamingChatModel streamingChatLanguageModel, Assistant assistant, UasOperationExtractor uasOperationExtractor) {
         this.chatLanguageModel = chatLanguageModel;
         this.streamingChatLanguageModel = streamingChatLanguageModel;
         this.assistant = assistant;
