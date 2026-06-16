@@ -28,7 +28,7 @@
 	</scm>
 	<properties>
 		<java.version>21</java.version>
-		<langchain4j.version>0.31.0</langchain4j.version>
+		<langchain4j.version>1.11.8</langchain4j.version>
 		<hilla.version>2.5.7</hilla.version>
 	</properties>
 
@@ -86,6 +86,19 @@
 			<artifactId>hilla-spring-boot-starter</artifactId>
 		</dependency>
 
+		<!-- Add the Spring Data JPA starter dependency -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+
+		<!-- https://mvnrepository.com/artifact/org.postgresql/postgresql -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<version>42.7.5</version>
+		</dependency>
+
 		<!-- LangChain4j dependencies -->
 		<dependency>
 			<groupId>dev.langchain4j</groupId>
@@ -98,6 +111,10 @@
 		<dependency>
 			<groupId>dev.langchain4j</groupId>
 			<artifactId>langchain4j-open-ai</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>dev.langchain4j</groupId>
+			<artifactId>langchain4j-pgvector</artifactId>
 		</dependency>
 	</dependencies>
 
