@@ -57,6 +57,31 @@ Visit portal on
 
 ## Prompts and data ingestion
 
+### Stream assistant
+
+Stream assistant with Tooling allows the model to query the db with params derrived from the prompt.
+
+Prompt
+`create document for operation with name op_4`
+
+Will yield something like
+
+```
+Operation Name: op_4
+
+This operation has no specific geographical location (operation_geo and safetyzone_geo are null). The additional information field is empty.
+
+The operation's geometry is represented by the 'geom' field, which contains a complex string of coordinates. However, without further context or tools to interpret this string, I'm unable to provide more specific details about the operation's location.
+
+The operation's altitude limits are as follows:
+- Lower Limit Altitude: 0 meters, referenced to Ground (GND) and measured in Meters (M).
+- Upper Limit Altitude: 30 meters, also referenced to Ground (GND) and measured in Meters (M).
+
+This operation appears to be confined within a 30 meter altitude range above the ground. The exact location remains unclear due to the complex geometry string.
+```
+
+### Data ingestion
+
 Example prompts for data ingestion:
 ```
 A new uas operation was created an hour ago with name Copter1, status initiated around Brussels.

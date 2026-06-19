@@ -20,7 +20,6 @@ public class UasOperation {
     private ZonedDateTime startTime;
     private ZonedDateTime endTime;
     private ZonedDateTime createdOn;
-    private String validationStatus;
     private Boolean approved;
     //    private Map<String, Object> metaData;
 
@@ -80,14 +79,6 @@ public class UasOperation {
 
     public void setCreatedOn(ZonedDateTime createdOn) {
         this.createdOn = createdOn;
-    }
-
-    public String getValidationStatus() {
-        return validationStatus;
-    }
-
-    public void setValidationStatus(String validationStatus) {
-        this.validationStatus = validationStatus;
     }
 
     public String getTimeSlotStatus() {
