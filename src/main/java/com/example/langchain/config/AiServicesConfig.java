@@ -26,7 +26,7 @@ public class AiServicesConfig {
                 .streamingChatModel(streamingChatLanguageModel)
                 .chatMemory(MessageWindowChatMemory.withMaxMessages(5))
                 .contentRetriever(contentRetriever)
-//                .tools(new DbUasOperationTools(uasOperationRepository)) //FIXME tool did not work during previous hackthon due to model limitation in phi4
+                .tools(new DbUasOperationTools(uasOperationRepository))
                 .build();
     }
 }
