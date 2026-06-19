@@ -2,10 +2,10 @@ package com.example.langchain.tool;
 
 import com.example.langchain.services.integration.UasOperation;
 import com.example.langchain.services.integration.UasOperationRepository;
-import com.nimbusds.jose.shaded.gson.Gson;
-import com.nimbusds.jose.shaded.gson.GsonBuilder;
-import com.nimbusds.jose.shaded.gson.JsonPrimitive;
-import com.nimbusds.jose.shaded.gson.JsonSerializer;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonPrimitive;
+import com.google.gson.JsonSerializer;
 import java.time.ZonedDateTime;
 import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
